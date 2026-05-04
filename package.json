@@ -1,8 +1,17 @@
 {
   "name": "kacchi",
-  "module": "index.ts",
   "type": "module",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "bun --filter web-client dev",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "install:all": "bun install"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
