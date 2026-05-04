@@ -1,17 +1,16 @@
 {
-  "name": "database",
-  "module": "index.ts",
+  "name": "@kacchi/database",
+  "version": "1.0.0",
   "type": "module",
+  "main": "index.js",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest",
-    "prisma": "^7.8.0"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
+
   "dependencies": {
     "@prisma/client": "^7.8.0",
     "dotenv": "^17.4.2"
+  },
+  
+  "devDependencies": {
+    "prisma": "^7.8.0"
   }
 }

@@ -7,7 +7,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    // Use the env() helper instead of process.env
     url: env("DATABASE_URL"),
   },
 });
