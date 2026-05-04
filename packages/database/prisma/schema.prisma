@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 1. The Core Order Table (ACID Compliant)
+model Order {
+  id          String   @id @default(uuid())
+  userId      String
+  items       Json     // List of food items
+  totalAmount Float
+  status      String   @default("PENDING") // PENDING, PAID, PREPARING, etc.
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 2. The Transactional Outbox Table (The "Safety Net")
+// This stores messages that need to be sent to RabbitMQ
+model Outbox {
+  id         String   @id @default(uuid())
+  type       String   // e.g., "ORDER_CREATED"
+  payload    Json     // The actual message data
+  processed  Boolean  @default(false) // Has it been sent to RabbitMQ yet?
+  createdAt  DateTime @default(now())
+}
